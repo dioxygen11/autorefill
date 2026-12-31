@@ -7,7 +7,7 @@
 	"authors": [
 		"Ham_Client"
 	],
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/autorefill-mod/icon.png",
 	"environment": "client",
 	"entrypoints": {

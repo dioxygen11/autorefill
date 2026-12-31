@@ -62,4 +62,4 @@ mod ฝั่ง client ที่หยิบของจากกระเป�
 
 ## License
 
-[CC0 1.0](LICENSE)
+[MIT](LICENSE)
