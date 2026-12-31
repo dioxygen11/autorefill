@@ -1,55 +1,30 @@
-# AutoRefill: สถานะโปรเจกต์
+# Development status
 
-อัปเดต 31 ธ.ค. 2026 จากการอ่านโค้ด, jar และ log ที่เหลืออยู่
+Last updated 31 December 2026.
 
-- **สถานะ:** **ใช้งานได้** feature หลักครบ ยังไม่มีหน้า config
-- **ทำงานที่:** ฝั่ง client
-- **โค้ดปัจจุบันใช้กับ:** Minecraft 1.20.1 / Fabric Loader 0.19.2 ขึ้นไป / Fabric API / Java 17
+**Status:** Working. There is no config screen yet.
 
-## Feature
+## Testing
 
-- ของในมือหมดแล้วหยิบของชนิดเดียวกันจากกระเป๋ามาเติมให้เอง ค้นในกระเป๋าก่อนแล้วค่อย hotbar
-- ใช้ถังน้ำหรือขวดจนเหลือถังเปล่า/ขวดเปล่า ก็เติมอันใหม่ให้
-- totem มือซ้ายถูกใช้แล้วเติมอันใหม่ให้ (ตั้งแต่ 2.0.0)
-- มีข้อความเหนือ hotbar และเสียงเมื่อเติม
-- เตือนเมื่อความทนทานของเครื่องมือหรือเกราะเหลือไม่เกิน 10% หรือ 15 ครั้ง
+- 4.0.0 loaded a world on 1.20.1
+- The current code builds in Docker (checked 31 December 2026)
+- "Loaded a world" means the game started with the mod and entered a world. Each feature was not retested one by one
 
-## ข้อจำกัดและ bug ที่พบ
+## Next steps
 
-- ค่าทั้งหมดเขียนตายตัวใน `AutoRefillConfig.java` จะเปลี่ยนต้อง build ใหม่
-- ไม่มีปุ่มเปิด/ปิดในเกม
-- server ที่ห้าม mod จัดกระเป๋าอัตโนมัติอาจมองว่าเป็นการโกง
+1. Add a config screen with Mod Menu and Cloth Config, and save it to a file
+2. Add a key to turn refilling on or off
 
-## ทดสอบถึงไหนแล้ว
+## Building
 
-- 4.0.0 ถูกรันบน 1.20.1 และเข้าโลกได้ในเครื่อง dev
-- โค้ดปัจจุบัน build ผ่านใน Docker (31 ธ.ค. 2026)
-- "เข้าโลกได้" หมายถึงเกมเปิดและโหลด mod ผ่าน ยังไม่ได้ทดสอบทีละ feature ซ้ำในรอบนี้
-
-## ไฟล์ jar (อยู่ในหน้า Releases)
-
-| Release | Minecraft | Loader | Java | หมายเหตุ |
-|---|---|---|---|---|
-| `v4.0.0-mc1.20.1` | 1.20.1 | ≥0.19.2 | 17 | **ตัวล่าสุด** |
-| `v3.0.0-mc1.20.1` | 1.20.1 | ≥0.19.2 | 17 | โค้ดเหมือน 4.0.0 ต่างแค่เลขเวอร์ชัน |
-| `v2.0.0-mc1.21.11` | 1.21.11 | ≥0.19.2 | 21 | ตัวล่าสุดของ 1.21.11 เพิ่มการเติม totem |
-| `v1.0.0-mc1.21.11` | 1.21.11 | ≥0.19.2 | 21 | ยังไม่มีการเติม totem |
-
-## กลับมาพัฒนาต่อ
-
-ต้องใช้ JDK 21 หรือ build ผ่าน Docker โดยไม่ต้องลง Java:
+You need JDK 21. To build without installing Java, use Docker:
 
 ```bash
 docker run --rm -v "$PWD":/project -w /project eclipse-temurin:21-jdk sh gradlew build --no-daemon
 ```
 
-ไฟล์ที่ใช้งานคือ `build/libs/autorefill-mod-4.0.0.jar` ไฟล์ที่ลงท้าย `-sources` หรือ `-dev` เอาไปใส่โฟลเดอร์ `mods` ไม่ได้
+The mod is written to `build/libs/`. Files ending in `-sources.jar` are not for the `mods` folder.
 
-เปลี่ยนเวอร์ชัน Minecraft, loader, Fabric API และเลข mod ได้ที่ `gradle.properties` และต้องแก้ `depends` ใน `src/main/resources/fabric.mod.json` ให้ตรงกัน
+The Minecraft, loader, Fabric API and mod versions are set in `gradle.properties`. Keep `depends` in `src/main/resources/fabric.mod.json` in line with them.
 
-
-
-## สิ่งที่ควรทำต่อ
-
-1. ทำหน้า config (Mod Menu + Cloth Config) และบันทึกลงไฟล์
-2. เพิ่มปุ่มลัดเปิด/ปิด
+Settings are constants in `AutoRefillConfig.java`.

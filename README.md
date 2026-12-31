@@ -2,8 +2,6 @@
 
 A client-side Fabric mod that refills the item in your hand from your inventory when it runs out.
 
-mod ฝั่ง client ที่หยิบของจากกระเป๋ามาเติมในมือให้เองเมื่อหมด ([อ่านภาษาไทย](#ภาษาไทย))
-
 ## Features
 
 - Refills the held item with the same item, searching the main inventory first and then the hotbar
@@ -46,19 +44,7 @@ You need JDK 21.
 
 The mod is written to `build/libs/`.
 
-Development notes are in [STATUS.md](STATUS.md) (Thai).
-
-## ภาษาไทย
-
-mod ฝั่ง client ที่หยิบของจากกระเป๋ามาเติมในมือให้เองเมื่อหมด
-
-- เติมของชนิดเดียวกันในมือให้เองเมื่อหมด
-- เปลี่ยนถังเปล่าหรือขวดเปล่าเป็นอันใหม่ที่มีของ
-- เติม totem มือซ้ายหลังถูกใช้ (ตั้งแต่ 2.0.0)
-- มีข้อความและเสียงเมื่อเติม
-- เตือนเมื่อเครื่องมือหรือเกราะใกล้พัง
-
-**วิธีลง:** ลง Fabric Loader แล้วโหลดไฟล์ `.jar` ที่ตรงกับเวอร์ชัน Minecraft จาก [Releases](https://github.com/dioxygen11/autorefill/releases) ไปใส่ในโฟลเดอร์ `mods` พร้อม Fabric API ข้อจำกัดและแผนพัฒนาอยู่ใน [STATUS.md](STATUS.md)
+Development notes are in [STATUS.md](STATUS.md).
 
 ## License
 
